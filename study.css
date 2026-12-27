@@ -1,0 +1,265 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4f7f5;
+  color: #113638;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+}
+main,
+header {
+  width: min(1080px, 91%);
+  margin: auto;
+}
+header,
+header b,
+.intro,
+.row,
+.readout,
+.ends,
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+header {
+  padding: 20px 0;
+  border-bottom: 1px solid #cfdeda;
+}
+header b {
+  font-size: 23px;
+  letter-spacing: -1px;
+  gap: 9px;
+}
+small,
+header span,
+.ends,
+footer {
+  font:
+    600 12px/1.6 ui-monospace,
+    monospace;
+  color: #11675c;
+  letter-spacing: 0.05em;
+}
+header span {
+  background: #deeee9;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+section {
+  margin: 52px 0;
+}
+h1,
+h2 {
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  margin: 10px 0;
+}
+h1 {
+  font-size: clamp(42px, 5vw, 70px);
+}
+h2 {
+  font-size: clamp(26px, 3vw, 38px);
+}
+p {
+  max-width: 78ch;
+  color: #425e60;
+}
+.intro > div {
+  flex: 1;
+}
+aside {
+  width: 40%;
+  padding: clamp(20px, 3vw, 34px);
+  background:#103e3c;
+  border-radius:18px;
+  color:white;
+}
+aside small,aside span{color:#a2e3ce}
+aside b{display:block;font-size:clamp(46px,6vw,82px);letter-spacing:-.05em;line-height:1.1;margin-top:15px}
+aside p{color:#fff;margin:10px 0 18px}
+aside span{font: 13px ui-monospace,monospace}
+.intro{gap:6%}
+.panel,
+.study {
+  background: white;
+  border: 1px solid #d1e0da;
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 36px);
+}
+select {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #b9ceca;
+  border-radius: 10px;
+  padding: 10px;
+  background: white;
+  max-width: 100%;
+}
+.readout {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.readout b {
+  font-size: 40px;
+  letter-spacing: -0.04em;
+}
+strong {
+  font-size: 12px;
+  border-radius: 8px;
+  background: #def2e6;
+  color: #125544;
+  padding: 5px 10px;
+}
+strong[data-level="CRITICAL"] {
+  background: #fbe5de;
+  color: #922e16;
+}
+strong[data-level="WARNING"] {
+  background: #fff0c9;
+  color: #875300;
+}
+.readout span {
+  margin-left: auto;
+  font-size: 14px;
+}
+svg {
+  display: block;
+  width: 100%;
+  margin-top: 13px;
+  overflow: visible;
+}
+input {
+  width: 100%;
+  margin: 8px 0 0;
+  accent-color: #006c60;
+  cursor: pointer;
+}
+.ends {
+  font-size: 11px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+.metrics div {
+  padding: 14px;
+  background: #f3f7f6;
+  border-radius: 12px;
+  color: #466164;
+  font-size: 14px;
+}
+.metrics b {
+  display: block;
+  color: #10383a;
+  font-size: clamp(17px, 2vw, 24px);
+}
+.note {
+  font-size: 14px;
+  margin-bottom: 0;
+  max-width: none;
+}
+#reason {
+  font-weight: 600;
+  color: #16474a;
+}
+.legend {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-top: 24px;
+}
+.legend span:before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+  background: #077469;
+}
+.legend span + span:before {
+  background: #c26629;
+}
+#bars > div {
+  display: grid;
+  grid-template-columns: 185px 1fr 76px;
+  gap: 3px 12px;
+  align-items: center;
+  border-top: 1px solid #e1eae7;
+  padding: 12px 0;
+}
+#bars {
+  margin-top: 12px;
+}
+#bars b {
+  grid-row: span 2;
+  font-size: 14px;
+}
+#bars div div {
+  height: 10px;
+  background: #edf2f0;
+  border-radius: 6px;
+}
+#bars i {
+  display: block;
+  background: #077469;
+  height: 100%;
+  border-radius: 6px;
+}
+#bars div div + span + div i {
+  background: #c26629;
+}
+#bars span {
+  text-align: right;
+  font: 13px monospace;
+}
+footer {
+  padding: 24px 0;
+  border-top: 1px solid #cededa;
+}
+@media (max-width: 720px) {
+  header span {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .intro,
+  .row {
+    display: block;
+  }
+  aside {
+    width: 100%;
+  }
+  section {
+    margin: 30px 0;
+  }
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .metrics div {
+    padding: 10px;
+  }
+  #bars > div {
+    grid-template-columns: 1fr 65px;
+  }
+  #bars b {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+  .readout b {
+    font-size: 28px;
+  }
+  .readout span {
+    font-size: 12px;
+  }
+  select {
+    width: 100%;
+  }
+}

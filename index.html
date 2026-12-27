@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; object-src 'none'; connect-src 'none'; base-uri 'none'"
+    />
+    <title>HAWS • Archived simulation study</title>
+    <link rel="stylesheet" href="study.css" />
+    <script defer src="archive.js"></script>
+    <script defer src="study.js"></script>
+  </head>
+  <body>
+    <header>
+      <b>HAWS</b
+      ><span>SIMULATION MODE · ARCHIVE</span>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <small>01 / EDUCATIONAL ELECTRONICS</small>
+          <h1>When does a flag<br />become an alert?</h1>
+          <p>
+            Trace a synthetic run, then compare the model’s flags with the
+            software’s alert decisions. Every value here was saved earlier. This
+            page runs offline without inference or equipment.
+          </p>
+        </div>
+        <aside>
+          <small>SYNTHETIC NORMAL · 30 SEEDS</small>
+          <b>62.12%</b>
+          <p>of fresh observations triggered a forest flag. None reached the software’s alert threshold.</p>
+          <span>5,591 flags · 9,000 observations</span>
+        </aside>
+      </section>
+      <noscript>Enable JavaScript to explore the archived charts. The summary below is available without it.</noscript>
+      <section class="panel">
+        <div class="row">
+          <div>
+            <small>02 / VALIDATION REPLAY</small>
+            <h2>One sample every five seconds</h2>
+          </div>
+          <select id="profile" aria-label="Archived scenario"></select>
+        </div>
+        <p>
+          Each profile contains 300 archived samples. Move the slider to inspect the recorded score and class. The model contributes to the score. A deterministic rule can also trigger a critical alert.
+        </p>
+        <div class="readout" aria-live="polite">
+          <b id="score"></b><strong id="level"></strong><span id="point"></span>
+        </div>
+        <svg
+          viewBox="0 0 900 190"
+          role="img"
+          aria-label="Archived composite score from zero to one hundred over 300 observations"
+          id="plot"
+        >
+          <path
+            d="M0 1H900M0 95H900M0 189H900"
+            stroke="#cadbd9"
+            stroke-dasharray="6 4"
+          />
+          <path id="area" fill="#d9efe7" />
+          <path
+            id="line"
+            fill="none"
+            stroke="#007667"
+            stroke-width="3"
+            vector-effect="non-scaling-stroke"
+          />
+          <path id="cursor" stroke="#b54a18" stroke-width="2" />
+          <circle id="dot" r="6" fill="#b54a18" />
+        </svg>
+        <input
+          id="seek"
+          type="range"
+          min="1"
+          max="300"
+          value="240"
+          aria-label="Archived sample"
+        />
+        <div class="ends"><span>Sample 1</span><span>Sample 300</span></div>
+        <div class="metrics" id="values"></div>
+        <p id="reason"></p>
+        <p class="note">
+          Scores use a 0–100 display scale. Deterministic rules can force
+          CRITICAL independently of the score. Labels describe simulated
+          conditions only.
+        </p>
+      </section>
+      <section class="study">
+        <small>03 / SEPARATE SEEDED EXPERIMENT</small>
+        <h2>Why a flag can coexist with SAFE</h2>
+        <p>
+          Across 30 seeded trajectories per profile, the forest flagged
+          <b>62.12% of synthetic NORMAL samples</b> (5,591 of 9,000). The
+          software classified all 9,000 as SAFE. This gap limits generalization.
+          Neither percentage measures accuracy or physical failure probability.
+        </p>
+        <div class="legend">
+          <span>Forest flag</span><span>WARNING or CRITICAL</span>
+        </div>
+        <div id="bars"></div>
+        <p class="note">
+          9,000 samples per profile · ±0.20 interval · each bar spans 0–100%.
+          The slider above uses a different archive.
+        </p>
+      </section>
+      <footer>
+        HAWS v1.0.0 · Educational simulation · Team GeoResQ<br />
+        Archived software results only. No field measurements, hardware control or safety validation.
+      </footer>
+    </main>
+  </body>
+</html>
